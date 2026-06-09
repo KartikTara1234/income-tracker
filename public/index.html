@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Kartik | Dashboard</title>
+  
+  <!-- Modern Google Font: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Link stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Background Glow Orbs for Glassmorphism Atmosphere -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-accent">Kartik.</span>
+        <span class="logo-subtitle">WORKSPACE</span>
+      </div>
+      <div class="header-status">
+        <span class="status-indicator online"></span>
+        <span class="status-text">Cloud Database Connected</span>
+      </div>
+    </header>
+
+    <!-- Main Grid Workspace -->
+    <main class="workspace-grid">
+      
+      <!-- ================= SEGMENT 1: TODO LIST ================= -->
+      <section class="segment glass todo-segment">
+        <div class="segment-header">
+          <div class="segment-title">
+            <svg class="title-icon icon-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2>Task Planner</h2>
+          </div>
+          <span class="badge badge-cyan" id="todo-count">0 Pending</span>
+        </div>
+
+        <!-- Add Todo Form -->
+        <form id="todo-form" class="todo-form">
+          <div class="input-group">
+            <input type="text" id="todo-input" placeholder="What needs to be done?" required autocomplete="off">
+          </div>
+          <div class="form-row">
+            <div class="input-group deadline-group">
+              <label for="todo-deadline">Deadline</label>
+              <input type="datetime-local" id="todo-deadline">
+            </div>
+            <button type="submit" class="btn btn-cyan btn-glow">
+              <span>Add Task</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Filters -->
+        <div class="todo-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="overdue">Overdue</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <!-- Todo Scroll Area -->
+        <div class="todo-list-container scroller">
+          <ul id="todo-list" class="todo-list">
+            <!-- Dynamically populated -->
+            <li class="todo-empty-state">No tasks found. Add one above!</li>
+          </ul>
+        </div>
+      </section>
+
+
+      <!-- ================= SEGMENT 2: REEL TRACKER & INCOME ================= -->
+      <section class="segment glass income-segment scroller" id="income-segment-container">
+        
+        <!-- Auth Lock Overlay (Glassmorphism) -->
+        <div class="lock-overlay glass" id="auth-overlay">
+          <div class="lock-box">
+            <div class="lock-icon-container">
+              <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Income Dashboard Locked</h3>
+            <p>Enter password to decrypt your revenue stats and calendar log.</p>
+            <form id="auth-form" class="auth-form">
+              <div class="input-group">
+                <input type="password" id="auth-password" placeholder="Enter password" required autofocus>
+              </div>
+              <button type="submit" class="btn btn-emerald btn-glow">
+                <span>Unlock Income</span>
+              </button>
+              <p class="error-msg" id="auth-error"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Authenticated Content (Visually hidden initially) -->
+        <div class="authenticated-content" id="auth-content">
+          
+          <!-- Segment Header -->
+          <div class="segment-header">
+            <div class="segment-title">
+              <svg class="title-icon icon-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h2>Reel Income & Calendar</h2>
+            </div>
+            <button class="btn-lock" id="btn-lock-out" title="Lock Section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 006 8v4h12V8z"/>
+                <rect x="2" y="12" width="20" height="10" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Income KPI Analytics Cards -->
+          <div class="analytics-row">
+            <!-- Card 1: Total Reels (Month) -->
+            <div class="kpi-card glass">
+              <span class="kpi-label">Reels (This Month)</span>
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="stat-month-reels">0</span>
+                <span class="kpi-icon-mini">🎬</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Revenue (Month) -->
+            <div class="kpi-card glass highlight-emerald">
+              <span class="kpi-label">Revenue (This Month)</span>
+              <div class="kpi-value-container">
+                <span class="kpi-currency">₹</span>
+                <span class="kpi-value" id="stat-month-revenue">0</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Total Reels (All Time) -->
+            <div class="kpi-card glass">
+              <span class="kpi-label">Total Reels (All Time)</span>
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="stat-total-reels">0</span>
+                <span class="kpi-icon-mini">🔥</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar Component -->
+          <div class="calendar-container glass">
+            <!-- Calendar Navigation Header -->
+            <div class="calendar-header">
+              <button class="cal-nav-btn" id="cal-prev-btn">&lt;</button>
+              <h3 class="calendar-month-year" id="cal-month-year">June 2026</h3>
+              <button class="cal-nav-btn" id="cal-next-btn">&gt;</button>
+            </div>
+            
+            <!-- Weekday Labels -->
+            <div class="calendar-weekdays">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+
+            <!-- Calendar Days Grid -->
+            <div class="calendar-grid" id="calendar-days">
+              <!-- Rendered Dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Reel Editing Modal / Dialog Popover -->
+  <dialog id="reel-modal" class="modal glass">
+    <form method="dialog" id="reel-modal-form" class="modal-form">
+      <header class="modal-header">
+        <h3 id="modal-date-title">Log Reels for 2026-06-08</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('reel-modal').close()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+      
+      <div class="modal-body">
+        <div class="input-group">
+          <label for="modal-reel-count">Reels Edited</label>
+          <input type="number" id="modal-reel-count" min="0" placeholder="0" required autofocus>
+        </div>
+        
+        <div class="input-group">
+          <label for="modal-reel-notes">Project Names / Notes</label>
+          <textarea id="modal-reel-notes" rows="3" placeholder="e.g. Neon Intro Reel, Gym Vlog Edit #4"></textarea>
+        </div>
+        
+        <div class="calculation-preview">
+          <span class="calc-label">Estimated Day Revenue:</span>
+          <span class="calc-value" id="modal-calc-revenue">₹0</span>
+        </div>
+      </div>
+      
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-modal-clear">Clear Day</button>
+        <button type="submit" class="btn btn-emerald btn-glow">Save Logs</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Load Frontend Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
